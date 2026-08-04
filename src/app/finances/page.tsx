@@ -283,7 +283,7 @@ export default function FinancesPage() {
                   ))}
                 </Pie>
                 <RechartsTooltip 
-                  formatter={(value: number) => formatCurrency(value)}
+                  formatter={(value: any) => formatCurrency(Number(value))}
                   contentStyle={{ backgroundColor: 'rgba(0,0,0,0.8)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px' }}
                 />
                 <Legend verticalAlign="bottom" height={36} iconType="circle" />
@@ -309,7 +309,7 @@ export default function FinancesPage() {
                 <RechartsTooltip
                   cursor={{ fill: 'rgba(255,255,255,0.05)' }}
                   contentStyle={{ backgroundColor: 'rgba(0,0,0,0.8)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px' }}
-                  formatter={(value: number) => formatCurrency(value)}
+                  formatter={(value: any) => formatCurrency(Number(value))}
                 />
                 <Legend iconType="circle" />
                 <Bar dataKey="Income" name={t.finances.income} fill="#39FF14" radius={[4, 4, 0, 0]} maxBarSize={40} />
