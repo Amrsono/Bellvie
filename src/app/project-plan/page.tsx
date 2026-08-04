@@ -6,7 +6,7 @@ import { CheckCircle2, Circle, Clock, ArrowRight, Pencil, Trash2 } from "lucide-
 import { PptExportButton } from "@/components/PptExportButton";
 import { ProjectAdviceApplet } from "@/components/ProjectAdviceApplet";
 import { useTranslation } from "@/hooks/useTranslation";
-import { useProjectPlanStore } from "@/store/useProjectPlanStore";
+import { useProjectPlanStore, Phase } from "@/store/useProjectPlanStore";
 
 export default function ProjectPlanPage() {
   const { t, lang } = useTranslation();
@@ -14,13 +14,13 @@ export default function ProjectPlanPage() {
   const [mounted, setMounted] = useState(false);
 
   // Initialize phases from translations
-  const getInitialPhases = () => {
+  const getInitialPhases = (): Phase[] => {
     return t.projectPlan.phases.map((phase: any, index: number) => ({
       title: phase.title,
-      status: index === 0 ? "completed" : index === 1 ? "in-progress" : "pending",
+      status: (index === 0 ? "completed" : index === 1 ? "in-progress" : "pending") as Phase["status"],
       tasks: phase.tasks.map((taskName: string, tIndex: number) => ({
         name: taskName,
-        status: index === 0 ? "done" : index === 1 && tIndex === 0 ? "done" : index === 1 && tIndex === 1 ? "active" : "pending"
+        status: (index === 0 ? "done" : index === 1 && tIndex === 0 ? "done" : index === 1 && tIndex === 1 ? "active" : "pending") as "done" | "active" | "pending"
       }))
     }));
   };
