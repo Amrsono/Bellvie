@@ -4,9 +4,9 @@ import { GoogleGenAI } from "@google/genai";
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { phases } = body;
+    const { phases, apiKey: localApiKey } = body;
 
-    const apiKey = process.env.GEMINI_API_KEY;
+    const apiKey = process.env.GEMINI_API_KEY || localApiKey;
 
     if (!apiKey) {
       return NextResponse.json({ advice: "Set up your Gemini API key to get live AI advice!" });

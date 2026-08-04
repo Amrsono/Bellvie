@@ -1,12 +1,14 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Bot, Sparkles, X, ChevronUp, ChevronDown } from "lucide-react";
+import { useSettings } from "@/store/settings";
 
 interface ProjectAdviceAppletProps {
   phases: any[];
 }
 
 export function ProjectAdviceApplet({ phases }: ProjectAdviceAppletProps) {
+  const { geminiApiKey } = useSettings();
   const [advice, setAdvice] = useState<string>("Analyzing your project progress...");
   const [isLoading, setIsLoading] = useState(false);
   const [isOpen, setIsOpen] = useState(true);
@@ -21,7 +23,7 @@ export function ProjectAdviceApplet({ phases }: ProjectAdviceAppletProps) {
         const res = await fetch("/api/project-advice", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ phases }),
+          body: JSON.stringify({ phases, apiKey: geminiApiKey }),
         });
         const data = await res.json();
         if (data.advice) {
