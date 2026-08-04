@@ -48,8 +48,8 @@ Format the output EXACTLY as a JSON array of objects with keys: "title", "price"
       }
 
       setResults(data.results);
-    } catch (err) {
-      setError("An error occurred during search. Please check your API key and try again.");
+    } catch (err: any) {
+      setError(err.message || "An error occurred during search. Please check your API key and try again.");
       console.error(err);
     } finally {
       setIsLoading(false);
