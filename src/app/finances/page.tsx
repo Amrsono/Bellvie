@@ -432,8 +432,8 @@ export default function FinancesPage() {
                       className="w-full bg-black/50 border border-white/10 rounded-lg p-3 outline-none focus:border-neon-blue transition-colors text-white text-sm"
                       required
                     >
-                      <option value="Expense" className="bg-background text-white">Expense</option>
-                      <option value="Income" className="bg-background text-white">Income</option>
+                      <option value="Expense" className="bg-background text-white">{t.finances.expense}</option>
+                      <option value="Income" className="bg-background text-white">{t.finances.income}</option>
                     </select>
                   </div>
                   <div className="space-y-2">
@@ -444,9 +444,9 @@ export default function FinancesPage() {
                       className="w-full bg-black/50 border border-white/10 rounded-lg p-3 outline-none focus:border-neon-blue transition-colors text-white text-sm"
                       required
                     >
-                      <option value="Paid" className="bg-background text-white">Paid</option>
-                      <option value="Cleared" className="bg-background text-white">Cleared</option>
-                      <option value="Pending" className="bg-background text-white">Pending</option>
+                      <option value="Paid" className="bg-background text-white">{t.finances.paid}</option>
+                      <option value="Cleared" className="bg-background text-white">{t.finances.cleared}</option>
+                      <option value="Pending" className="bg-background text-white">{t.finances.pending}</option>
                     </select>
                   </div>
                 </div>
