@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Bot, Sparkles, X, ChevronUp, ChevronDown } from "lucide-react";
+import { Bot, Sparkles, X } from "lucide-react";
 import { useSettings } from "@/store/settings";
+import { useTranslation } from "@/hooks/useTranslation";
 
 interface ProjectAdviceAppletProps {
   phases: any[];
@@ -9,7 +10,8 @@ interface ProjectAdviceAppletProps {
 
 export function ProjectAdviceApplet({ phases }: ProjectAdviceAppletProps) {
   const { geminiApiKey } = useSettings();
-  const [advice, setAdvice] = useState<string>("Analyzing your project progress...");
+  const { t, lang } = useTranslation();
+  const [advice, setAdvice] = useState<string>(t.projectPlan?.applet?.analyzing || "Analyzing your project progress...");
   const [isLoading, setIsLoading] = useState(false);
   const [isOpen, setIsOpen] = useState(true);
   
@@ -17,13 +19,18 @@ export function ProjectAdviceApplet({ phases }: ProjectAdviceAppletProps) {
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
+    // Reset advice to translated text when it mounts or language changes
+    if (advice === "Analyzing your project progress..." || advice === "جاري تحليل تقدم مشروعك...") {
+      setAdvice(t.projectPlan?.applet?.analyzing || "Analyzing your project progress...");
+    }
+    
     const fetchAdvice = async () => {
       setIsLoading(true);
       try {
         const res = await fetch("/api/project-advice", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ phases, apiKey: geminiApiKey }),
+          body: JSON.stringify({ phases, apiKey: geminiApiKey, language: lang || "en" }),
         });
         const data = await res.json();
         if (data.advice) {
@@ -48,7 +55,7 @@ export function ProjectAdviceApplet({ phases }: ProjectAdviceAppletProps) {
     return () => {
       if (debounceRef.current) clearTimeout(debounceRef.current);
     };
-  }, [phases]); // re-run when phases change
+  }, [phases, geminiApiKey]);
 
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
@@ -67,7 +74,7 @@ export function ProjectAdviceApplet({ phases }: ProjectAdviceAppletProps) {
                 <div className="w-8 h-8 rounded-full bg-neon-blue/20 flex items-center justify-center">
                   <Bot className="w-4 h-4 text-neon-blue" />
                 </div>
-                <span className="font-bold text-sm text-gradient">AI Project Coach</span>
+                <span className="font-bold text-sm text-gradient">{t.projectPlan?.applet?.title || "AI Project Coach"}</span>
               </div>
               <button 
                 onClick={() => setIsOpen(false)}
@@ -86,7 +93,7 @@ export function ProjectAdviceApplet({ phases }: ProjectAdviceAppletProps) {
                     <span className="w-2 h-2 rounded-full bg-neon-blue animate-bounce" style={{ animationDelay: '150ms' }} />
                     <span className="w-2 h-2 rounded-full bg-neon-blue animate-bounce" style={{ animationDelay: '300ms' }} />
                   </div>
-                  <span className="text-xs font-medium uppercase tracking-wider">Thinking</span>
+                  <span className="text-xs font-medium uppercase tracking-wider">{t.projectPlan?.applet?.thinking || "Thinking"}</span>
                 </div>
               ) : (
                 <motion.div 

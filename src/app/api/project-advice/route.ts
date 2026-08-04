@@ -4,7 +4,7 @@ import { GoogleGenAI } from "@google/genai";
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { phases, apiKey: localApiKey } = body;
+    const { phases, apiKey: localApiKey, language } = body;
 
     const apiKey = process.env.GEMINI_API_KEY || localApiKey;
 
@@ -18,7 +18,8 @@ export async function POST(req: Request) {
 The user is tracking their progress. Look at their current project phases and tasks. 
 Identify the next logical step based on what's 'pending' or 'active'. 
 Give a very short (max 2 sentences), punchy, and encouraging nudge on what they should do next. 
-Use a friendly, direct tone. (e.g. "Great job securing the building! Now let's focus on getting that contractor hired for the subdivision.")`;
+Use a friendly, direct tone. (e.g. "Great job securing the building! Now let's focus on getting that contractor hired for the subdivision.")
+IMPORTANT: The user has selected the language code '${language}'. You MUST write your final response entirely in ${language === 'ar' ? 'Arabic' : 'English'}.`;
 
     const prompt = `Here is the current project state: ${JSON.stringify(phases, null, 2)}`;
 

@@ -7,6 +7,47 @@ export const translations = {
       settings: 'Settings',
       logout: 'Logout',
     },
+    projectPlan: {
+      title: 'Master Project Plan',
+      subtitle: 'Track the timeline from acquisition to first Airbnb booking.',
+      addNewTask: 'Add New Task',
+      enterNewTask: 'Enter new task name:',
+      editTask: 'Edit task name:',
+      confirmDelete: 'Are you sure you want to delete this task?',
+      phases: [
+        {
+          title: "Phase 1: Acquisition",
+          tasks: [
+            "Scout Sheikh Zayed for 2-3 floor buildings",
+            "Initial property inspection & appraisal",
+            "Negotiate purchase price & close deal"
+          ]
+        },
+        {
+          title: "Phase 2: Renovation & Furnishing",
+          tasks: [
+            "Hire contractor for apartment subdivisions (8-10 units)",
+            "Complete plumbing and electrical rough-ins",
+            "Interior design and smart home setup",
+            "Purchase perfect furniture & appliances"
+          ]
+        },
+        {
+          title: "Phase 3: Launch & Marketing",
+          tasks: [
+            "Professional real estate photography",
+            "Create optimized Airbnb listings",
+            "Launch targeted ads in GCC and Europe",
+            "Secure first 5 bookings"
+          ]
+        }
+      ],
+      applet: {
+        title: 'AI Project Coach',
+        analyzing: 'Analyzing your project progress...',
+        thinking: 'Thinking'
+      }
+    },
     finances: {
       title: 'Financial Hub',
       subtitle: 'AI-Powered financial management and insights.',
@@ -55,6 +96,47 @@ export const translations = {
       aiSearch: 'البحث بالذكاء الاصطناعي',
       settings: 'الإعدادات',
       logout: 'تسجيل الخروج',
+    },
+    projectPlan: {
+      title: 'الخطة الرئيسية للمشروع',
+      subtitle: 'تتبع الجدول الزمني من الاستحواذ إلى أول حجز على Airbnb.',
+      addNewTask: 'إضافة مهمة جديدة',
+      enterNewTask: 'أدخل اسم المهمة الجديدة:',
+      editTask: 'تعديل اسم المهمة:',
+      confirmDelete: 'هل أنت متأكد أنك تريد حذف هذه المهمة؟',
+      phases: [
+        {
+          title: "المرحلة 1: الاستحواذ",
+          tasks: [
+            "البحث في الشيخ زايد عن مباني من 2-3 طوابق",
+            "فحص وتقييم العقار المبدئي",
+            "التفاوض على سعر الشراء وإتمام الصفقة"
+          ]
+        },
+        {
+          title: "المرحلة 2: التجديد والفرش",
+          tasks: [
+            "توظيف مقاول لتقسيم الشقق (8-10 وحدات)",
+            "استكمال التمديدات الأساسية للسباكة والكهرباء",
+            "التصميم الداخلي وإعداد المنزل الذكي",
+            "شراء الأثاث والأجهزة المثالية"
+          ]
+        },
+        {
+          title: "المرحلة 3: الإطلاق والتسويق",
+          tasks: [
+            "تصوير العقار الاحترافي",
+            "إنشاء قوائم Airbnb محسنة",
+            "إطلاق إعلانات مستهدفة في الخليج وأوروبا",
+            "تأمين أول 5 حجوزات"
+          ]
+        }
+      ],
+      applet: {
+        title: 'مدرب المشروع الذكي',
+        analyzing: 'جاري تحليل تقدم مشروعك...',
+        thinking: 'يفكر'
+      }
     },
     finances: {
       title: 'المركز المالي',
