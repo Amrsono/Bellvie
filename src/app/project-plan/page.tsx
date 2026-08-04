@@ -6,9 +6,12 @@ import { CheckCircle2, Circle, Clock, ArrowRight, Pencil, Trash2 } from "lucide-
 import { PptExportButton } from "@/components/PptExportButton";
 import { ProjectAdviceApplet } from "@/components/ProjectAdviceApplet";
 import { useTranslation } from "@/hooks/useTranslation";
+import { useProjectPlanStore } from "@/store/useProjectPlanStore";
 
 export default function ProjectPlanPage() {
   const { t, lang } = useTranslation();
+  const { phasesData, setPhasesData } = useProjectPlanStore();
+  const [mounted, setMounted] = useState(false);
 
   // Initialize phases from translations
   const getInitialPhases = () => {
@@ -22,12 +25,14 @@ export default function ProjectPlanPage() {
     }));
   };
 
-  const [phasesData, setPhasesData] = useState(getInitialPhases());
-
-  // Reset to new language defaults when language changes (for demo purposes)
   useEffect(() => {
-    setPhasesData(getInitialPhases());
-  }, [lang]);
+    setMounted(true);
+    if (!phasesData) {
+      setPhasesData(getInitialPhases());
+    }
+  }, [phasesData, setPhasesData]);
+
+  if (!mounted || !phasesData) return null;
 
   const handleAddTask = (phaseIndex: number) => {
     const taskName = window.prompt(t.projectPlan.enterNewTask);
@@ -89,7 +94,7 @@ export default function ProjectPlanPage() {
             }`}
           >
             <div className="flex items-center justify-between mb-8">
-              <h2 className="text-2xl font-bold">{phase.title}</h2>
+              <h2 className="text-2xl font-bold">{t.projectPlan.phases[i]?.title || phase.title}</h2>
               {phase.status === 'completed' && <CheckCircle2 className="w-6 h-6 text-cyber-green" />}
               {phase.status === 'in-progress' && <div className="w-3 h-3 rounded-full bg-neon-blue animate-ping" />}
             </div>

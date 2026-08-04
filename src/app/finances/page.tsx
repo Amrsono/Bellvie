@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   DollarSign, Wallet, CreditCard, TrendingUp, Receipt, 
@@ -12,34 +12,24 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Legend, ResponsiveContainer 
 } from "recharts";
 import { useTranslation } from "@/hooks/useTranslation";
-
-type Transaction = {
-  id: string;
-  type: "Income" | "Expense";
-  category: string;
-  amount: number;
-  date: string;
-  status: "Paid" | "Cleared" | "Pending";
-};
-
-type Budget = {
-  category: string;
-  planned: number;
-};
-
-const initialTransactions: Transaction[] = [];
-
-const initialBudgets: Budget[] = [];
+import { useFinancesStore, Transaction } from "@/store/useFinancesStore";
 
 const COLORS = ['#00F0FF', '#FF0055', '#39FF14', '#B026FF', '#FFD700', '#FF8C00'];
 
 export default function FinancesPage() {
   const { t } = useTranslation();
-  const [transactions, setTransactions] = useState<Transaction[]>(initialTransactions);
-  const [budgets, setBudgets] = useState<Budget[]>(initialBudgets);
+  const { transactions, setTransactions, budgets, setBudgets } = useFinancesStore();
+  const [mounted, setMounted] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formData, setFormData] = useState<Partial<Transaction>>({});
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) return null;
 
   // Core Calculations
   const totalIncome = transactions.filter(t => t.type === "Income").reduce((sum, t) => sum + t.amount, 0);
