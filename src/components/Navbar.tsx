@@ -27,7 +27,7 @@ export function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: "Dashboard", href: "/", translatedName: t.nav.projectPlan }, // Assuming Dashboard maps to Project Plan or similar, wait, no, "Dashboard" isn't in translations. Let's add it. Oh wait, I didn't add "Dashboard" to translations. I'll use projectPlan for now or add it later. Actually, the translations I provided didn't have "Dashboard" explicitly, wait it had `projectPlan`, `aiSearch`, `finances`, `settings`. Let me just use English "Dashboard" as key if needed, or map it. I will use 'Dashboard' -> t.nav.projectPlan just for a placeholder, wait, I'll update translations file in the next step to include Dashboard. Let me use `t.nav.dashboard || "Dashboard"`.
+    { name: "Main Page", href: "/", translatedName: t.nav.dashboard },
     { name: "AI Search", href: "/ai-search", translatedName: t.nav.aiSearch },
     { name: "Project Plan", href: "/project-plan", translatedName: t.nav.projectPlan },
     { name: "Finances", href: "/finances", translatedName: t.nav.finances },

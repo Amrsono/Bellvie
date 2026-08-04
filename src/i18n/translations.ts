@@ -1,6 +1,7 @@
 export const translations = {
   en: {
     nav: {
+      dashboard: 'Main Page',
       finances: 'Finances',
       projectPlan: 'Project Plan',
       aiSearch: 'AI Search',
@@ -91,6 +92,7 @@ export const translations = {
   },
   ar: {
     nav: {
+      dashboard: 'الصفحة الرئيسية',
       finances: 'المالية',
       projectPlan: 'خطة المشروع',
       aiSearch: 'البحث بالذكاء الاصطناعي',
