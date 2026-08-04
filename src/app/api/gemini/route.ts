@@ -26,7 +26,7 @@ Use realistic prices, real compound names (e.g., Beverly Hills, Zayed 2000, Alle
 You MUST format your response EXACTLY as a JSON array of objects representing the properties.
 Do NOT include markdown formatting (like \`\`\`json) or any conversational text. JUST the JSON array.
 Format the output EXACTLY as a JSON array of objects with keys: "title", "price", "description", "source", "url". 
-For the url, you can generate a realistic-looking link (e.g., https://www.propertyfinder.eg/en/search?...).`;
+IMPORTANT: For the 'url', DO NOT make up fake property IDs that will lead to 404 errors. Instead, provide a real, working generic search URL for the area, such as "https://www.propertyfinder.eg/en/search?c=2&t=4&l=11" or "https://www.dubizzle.com.eg/en/properties/".`;
 
     const response = await ai.models.generateContent({
       model: "gemini-3.6-flash",
