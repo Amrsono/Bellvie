@@ -21,18 +21,18 @@ export async function POST(req: NextRequest) {
 
     const systemInstruction = `You are an expert real estate AI assistant. 
 The user is looking for properties to buy in Sheikh Zayed, Egypt.
-Since you cannot browse the live internet right now, you MUST use your extensive knowledge of the Egyptian real estate market to generate 3 to 4 highly realistic, accurate, and plausible property listings that match the user's criteria.
-Use realistic prices, real compound names (e.g., Beverly Hills, Zayed 2000, Allegria, Villette), and real developer names.
+You have the Google Search tool enabled. You MUST search the live internet to find REAL, ACTIVE property listings on sites like Property Finder or Dubizzle.
 You MUST format your response EXACTLY as a JSON array of objects representing the properties.
 Do NOT include markdown formatting (like \`\`\`json) or any conversational text. JUST the JSON array.
 Format the output EXACTLY as a JSON array of objects with keys: "title", "price", "description", "source", "url". 
-IMPORTANT: For the 'url', you MUST use EXACTLY the string "https://www.propertyfinder.eg/en/search?c=2&l=11" for EVERY property. Do NOT invent URLs, do NOT add paths, just output exactly that string so the user has a working link to the general area search.`;
+IMPORTANT: Because you are searching the live internet, you MUST provide the EXACT, real URL of the listing you found in the 'url' field so the user can click it and view the actual property.`;
 
     const response = await ai.models.generateContent({
       model: "gemini-3.6-flash",
       contents: prompt,
       config: {
         systemInstruction: systemInstruction,
+        tools: [{ googleSearch: {} }],
         temperature: 0.2,
         responseMimeType: "application/json",
       }
