@@ -19,7 +19,7 @@ DO NOT hallucinate or make up URLs. You must extract the EXACT, REAL URLs from t
 Format the output EXACTLY as a JSON array of objects with keys: "title", "price", "description", "source", "url". Do not wrap in markdown blocks, just raw JSON.`;
 
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${apiKey}`,
       {
         method: "POST",
         headers: {
