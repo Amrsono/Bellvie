@@ -31,6 +31,7 @@ export function Navbar() {
     { name: "AI Search", href: "/ai-search", translatedName: t.nav.aiSearch },
     { name: "Project Plan", href: "/project-plan", translatedName: t.nav.projectPlan },
     { name: "Finances", href: "/finances", translatedName: t.nav.finances },
+    { name: "Bookings", href: "/bookings", translatedName: t.nav.bookings },
   ];
 
   return (

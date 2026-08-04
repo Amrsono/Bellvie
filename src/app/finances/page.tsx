@@ -18,7 +18,7 @@ const COLORS = ['#00F0FF', '#FF0055', '#39FF14', '#B026FF', '#FFD700', '#FF8C00'
 
 export default function FinancesPage() {
   const { t } = useTranslation();
-  const { transactions, setTransactions, budgets, setBudgets } = useFinancesStore();
+  const { transactions = [], setTransactions, budgets = [], setBudgets } = useFinancesStore() || {};
   const [mounted, setMounted] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -29,40 +29,46 @@ export default function FinancesPage() {
     setMounted(true);
   }, []);
 
-  if (!mounted) return null;
+
 
   // Core Calculations
-  const totalIncome = transactions.filter(t => t.type === "Income").reduce((sum, t) => sum + t.amount, 0);
-  const totalExpense = transactions.filter(t => t.type === "Expense").reduce((sum, t) => sum + t.amount, 0);
+  const safeTransactions = Array.isArray(transactions) ? transactions : [];
+  const safeBudgets = Array.isArray(budgets) ? budgets : [];
+
+  const totalIncome = safeTransactions.filter(t => t?.type === "Income").reduce((sum, t) => sum + (t?.amount || 0), 0);
+  const totalExpense = safeTransactions.filter(t => t?.type === "Expense").reduce((sum, t) => sum + (t?.amount || 0), 0);
   const totalBalance = totalIncome - totalExpense;
-  const totalPlannedBudget = budgets.reduce((sum, b) => sum + b.planned, 0);
+  const totalPlannedBudget = safeBudgets.reduce((sum, b) => sum + (b?.planned || 0), 0);
   
   // Dynamic Insights Generator (The "Brains")
   const insights = useMemo(() => {
     const generated = [];
-    const expensesByCategory = transactions
-      .filter(t => t.type === "Expense")
+    const expensesByCategory = safeTransactions
+      .filter(t => t?.type === "Expense")
       .reduce((acc, t) => {
-        acc[t.category] = (acc[t.category] || 0) + t.amount;
+        acc[t.category] = (acc[t.category] || 0) + (t.amount || 0);
         return acc;
       }, {} as Record<string, number>);
 
     // Insight 1: Budget Overruns
-    for (const budget of budgets) {
+    for (const budget of safeBudgets) {
+      if (!budget || !budget.category) continue;
       const spent = expensesByCategory[budget.category] || 0;
       if (spent > budget.planned) {
+        const textStr = t.finances?.insights?.budgetOverrun || 'Warning: You have exceeded your planned budget for {category} by EGP {amount}.';
         generated.push({
           type: 'warning',
           icon: AlertTriangle,
           color: 'text-plasma-pink',
-          text: t.finances.insights.budgetOverrun.replace('{category}', budget.category).replace('{amount}', (spent - budget.planned).toLocaleString())
+          text: textStr.replace('{category}', budget.category).replace('{amount}', (spent - budget.planned).toLocaleString())
         });
-      } else if (spent > 0 && spent > budget.planned * 0.8) {
+      } else if (spent > 0 && budget.planned > 0 && spent > budget.planned * 0.8) {
+        const textStr2 = t.finances?.insights?.budgetNearing || 'Caution: You are nearing your budget limit for {category} ({percentage}% used).';
         generated.push({
           type: 'caution',
           icon: Target,
-          color: 'text-yellow-400',
-          text: t.finances.insights.budgetNearing.replace('{category}', budget.category).replace('{percentage}', ((spent/budget.planned)*100).toFixed(0))
+          color: 'text-solar-yellow',
+          text: textStr2.replace('{category}', budget.category).replace('{percentage}', ((spent / budget.planned) * 100).toFixed(0))
         });
       }
     }
@@ -70,52 +76,57 @@ export default function FinancesPage() {
     // Insight 2: Cashflow Health
     if (totalExpense > totalIncome && totalIncome > 0) {
       generated.push({
-        type: 'warning',
+        type: 'critical',
         icon: TrendingDown,
         color: 'text-plasma-pink',
-        text: t.finances.insights.criticalCashflow
+        text: t.finances?.insights?.criticalCashflow || 'Critical: Your expenses currently exceed your income.'
       });
-    } else if (totalIncome > totalExpense * 1.5) {
+    } else if (totalIncome > totalExpense * 1.5 && totalExpense > 0) {
       generated.push({
-        type: 'success',
-        icon: CheckCircle2,
+        type: 'healthy',
+        icon: TrendingUp,
         color: 'text-cyber-green',
-        text: t.finances.insights.healthyCashflow
+        text: t.finances?.insights?.healthyCashflow || 'Excellent: Your cash reserve is highly healthy.'
       });
     }
 
     if (generated.length === 0) {
       generated.push({
-        type: 'info',
-        icon: Sparkles,
+        type: 'healthy',
+        icon: CheckCircle2,
         color: 'text-neon-blue',
-        text: t.finances.insights.allGood
+        text: t.finances?.insights?.allGood || 'All budgets are currently on track.'
       });
     }
 
     return generated;
-  }, [transactions, budgets, totalIncome, totalExpense, t]);
+  }, [safeTransactions, safeBudgets, totalExpense, totalIncome, t.finances]);
 
   // Chart Data Preparation
   const expensesByCategoryData = useMemo(() => {
-    const data = transactions
-      .filter(t => t.type === "Expense")
+    const data = safeTransactions
+      .filter(t => t?.type === "Expense" && t?.category)
       .reduce((acc, t) => {
-        acc[t.category] = (acc[t.category] || 0) + t.amount;
+        acc[t.category] = (acc[t.category] || 0) + (t.amount || 0);
         return acc;
       }, {} as Record<string, number>);
-    return Object.entries(data).map(([name, value]) => ({ name, value }));
-  }, [transactions]);
+    const result = Object.entries(data).map(([name, value]) => ({ name, value }));
+    return result.length > 0 ? result : [{ name: 'None', value: 1 }]; // Fallback to prevent Recharts crash on empty data
+  }, [safeTransactions]);
 
   const monthlyCashflowData = useMemo(() => {
     const data: Record<string, { month: string, Income: number, Expense: number }> = {};
-    transactions.forEach(t => {
+    safeTransactions.forEach(t => {
+      if (!t?.date) return;
       const month = new Date(t.date).toLocaleString('default', { month: 'short' });
       if (!data[month]) data[month] = { month, Income: 0, Expense: 0 };
-      data[month][t.type] += t.amount;
+      if (t.type === "Income" || t.type === "Expense") {
+        data[month][t.type] += (t.amount || 0);
+      }
     });
-    return Object.values(data);
-  }, [transactions]);
+    const result = Object.values(data);
+    return result.length > 0 ? result : [{ month: 'N/A', Income: 0, Expense: 0 }]; // Fallback
+  }, [safeTransactions]);
 
 
   // Modal Handlers
@@ -177,6 +188,8 @@ export default function FinancesPage() {
   const getTypeTranslation = (type: string) => {
     return type === 'Income' ? t.finances.income : t.finances.expense;
   }
+
+  if (!mounted) return null;
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-12 relative">
@@ -329,59 +342,73 @@ export default function FinancesPage() {
           </button>
         </div>
         
-        <div className="overflow-x-auto">
-          <table className="w-full text-left rtl:text-right">
+        <div className="overflow-x-auto rounded-lg border border-white/5">
+          <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-white/5 text-foreground/40 text-xs uppercase tracking-widest">
-                <th className="px-6 py-4 font-bold">{t.finances.refId}</th>
-                <th className="px-6 py-4 font-bold">{t.finances.category}</th>
-                <th className="px-6 py-4 font-bold">{t.finances.date}</th>
-                <th className="px-6 py-4 font-bold">{t.finances.status}</th>
-                <th className="px-6 py-4 font-bold rtl:text-left ltr:text-right">{t.finances.amount}</th>
-                <th className="px-6 py-4 font-bold rtl:text-left ltr:text-right">{t.finances.actions}</th>
+              <tr className="border-b border-white/10 bg-white/5">
+                <th className="p-4 text-sm font-bold text-foreground/50">{t.finances.refId}</th>
+                <th className="p-4 text-sm font-bold text-foreground/50">{t.finances.category}</th>
+                <th className="p-4 text-sm font-bold text-foreground/50">{t.finances.date}</th>
+                <th className="p-4 text-sm font-bold text-foreground/50">{t.finances.status}</th>
+                <th className="p-4 text-sm font-bold text-foreground/50 text-right">{t.finances.amount}</th>
+                <th className="p-4 text-sm font-bold text-foreground/50 text-center">{t.finances.actions}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
-              {transactions.map((trx) => (
-                <tr key={trx.id} className="hover:bg-white/5 transition-colors group">
-                  <td className="px-6 py-4 font-mono text-sm text-foreground/50">{trx.id}</td>
-                  <td className="px-6 py-4 font-bold text-white/90">{trx.category}</td>
-                  <td className="px-6 py-4 text-sm text-foreground/70">{new Date(trx.date).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })}</td>
-                  <td className="px-6 py-4">
-                    <span className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider inline-block ${
-                      trx.status === 'Paid' ? 'bg-plasma-pink/10 text-plasma-pink border border-plasma-pink/20' :
-                      trx.status === 'Cleared' ? 'bg-cyber-green/10 text-cyber-green border border-cyber-green/20' :
-                      'bg-white/5 text-white/70 border border-white/10'
-                    }`}>
-                      {getStatusTranslation(trx.status)}
-                    </span>
-                  </td>
-                  <td className={`px-6 py-4 rtl:text-left ltr:text-right font-mono font-bold ${
-                    trx.type === 'Income' ? 'text-cyber-green' : 'text-white'
-                  }`}>
-                    <span dir="ltr" className="inline-block">
-                      {trx.type === 'Income' ? '+' : '-'}{formatCurrency(trx.amount)}
-                    </span>
-                  </td>
-                  <td className="px-6 py-4 rtl:text-left ltr:text-right">
-                    <div className="flex items-center justify-end rtl:justify-start gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <button onClick={() => handleOpenModal(trx)} className="p-2 hover:bg-white/10 rounded-md text-foreground/50 hover:text-white transition-colors cursor-pointer" title="Edit">
-                        <Edit2 className="w-4 h-4" />
-                      </button>
-                      <button onClick={() => handleDelete(trx.id)} className="p-2 hover:bg-plasma-pink/10 rounded-md text-foreground/50 hover:text-plasma-pink transition-colors cursor-pointer" title="Delete">
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-              {transactions.length === 0 && (
-                <tr>
-                  <td colSpan={6} className="px-6 py-12 text-center text-foreground/40 font-mono text-sm">
-                    {t.finances.noTransactions}
-                  </td>
-                </tr>
-              )}
+              <AnimatePresence>
+                {safeTransactions.length === 0 ? (
+                  <motion.tr
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                  >
+                    <td colSpan={6} className="px-6 py-12 text-center text-foreground/40 font-mono text-sm">
+                      {t.finances.noTransactions}
+                    </td>
+                  </motion.tr>
+                ) : (
+                  safeTransactions.map((trx, i) => (
+                    <motion.tr
+                      key={trx.id}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.95 }}
+                      transition={{ delay: i * 0.05 }}
+                      className="hover:bg-white/5 transition-colors group"
+                    >
+                      <td className="p-4 font-mono text-sm text-foreground/50">{trx.id}</td>
+                      <td className="p-4 font-bold text-white/90">{trx.category}</td>
+                      <td className="p-4 text-sm text-foreground/70">{new Date(trx.date).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })}</td>
+                      <td className="p-4">
+                        <span className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider inline-block ${
+                          trx.status === 'Paid' ? 'bg-plasma-pink/10 text-plasma-pink border border-plasma-pink/20' :
+                          trx.status === 'Cleared' ? 'bg-cyber-green/10 text-cyber-green border border-cyber-green/20' :
+                          'bg-white/5 text-white/70 border border-white/10'
+                        }`}>
+                          {getStatusTranslation(trx.status)}
+                        </span>
+                      </td>
+                      <td className={`p-4 rtl:text-left ltr:text-right font-mono font-bold ${
+                        trx.type === 'Income' ? 'text-cyber-green' : 'text-white'
+                      }`}>
+                        <span dir="ltr" className="inline-block">
+                          {trx.type === 'Income' ? '+' : '-'}{formatCurrency(trx.amount)}
+                        </span>
+                      </td>
+                      <td className="p-4 rtl:text-left ltr:text-right">
+                        <div className="flex items-center justify-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                          <button onClick={() => handleOpenModal(trx)} className="p-2 hover:bg-white/10 rounded-md text-foreground/50 hover:text-white transition-colors cursor-pointer" title="Edit">
+                            <Edit2 className="w-4 h-4" />
+                          </button>
+                          <button onClick={() => handleDelete(trx.id)} className="p-2 hover:bg-plasma-pink/10 rounded-md text-foreground/50 hover:text-plasma-pink transition-colors cursor-pointer" title="Delete">
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </td>
+                    </motion.tr>
+                  ))
+                )}
+              </AnimatePresence>
             </tbody>
           </table>
         </div>

@@ -4,6 +4,7 @@ export const translations = {
       dashboard: 'Main Page',
       finances: 'Finances',
       projectPlan: 'Project Plan',
+      bookings: 'Bookings',
       aiSearch: 'AI Search',
       settings: 'Settings',
       logout: 'Logout',
@@ -88,6 +89,25 @@ export const translations = {
         healthyCashflow: 'Excellent: Your cash reserve is highly healthy. Income is well above current expenses.',
         allGood: 'All budgets are currently on track. No critical anomalies detected.'
       }
+    },
+    bookings: {
+      title: 'Occupancy Tracking',
+      subtitle: 'Manage reservations and track occupancy rates across your portfolio.',
+      addBooking: 'Add Booking',
+      property: 'Property',
+      guestName: 'Guest Name',
+      checkIn: 'Check In',
+      checkOut: 'Check Out',
+      status: 'Status',
+      totalPrice: 'Total Price',
+      confirmed: 'Confirmed',
+      pending: 'Pending',
+      cancelled: 'Cancelled',
+      saveBooking: 'Save Booking',
+      cancel: 'Cancel',
+      delete: 'Delete',
+      noBookings: 'No bookings found. Add a reservation to start tracking occupancy.',
+      selectProperty: 'Select a property...'
     }
   },
   ar: {
@@ -95,6 +115,7 @@ export const translations = {
       dashboard: 'الصفحة الرئيسية',
       finances: 'المالية',
       projectPlan: 'خطة المشروع',
+      bookings: 'الحجوزات',
       aiSearch: 'البحث بالذكاء الاصطناعي',
       settings: 'الإعدادات',
       logout: 'تسجيل الخروج',
@@ -174,11 +195,30 @@ export const translations = {
       executeEntry: 'تنفيذ المعاملة',
       insights: {
         budgetOverrun: 'تحذير: لقد تجاوزت الميزانية المخططة لـ {category} بمقدار {amount} جنيه مصري.',
-        budgetNearing: 'تنبيه: أنت تقترب من الحد الأقصى لميزانية {category} (تم استخدام {percentage}%).',
-        criticalCashflow: 'حرج: نفقاتك الحالية تتجاوز إيراداتك. نوصي بمراجعة التدفق النقدي فوراً.',
-        healthyCashflow: 'ممتاز: الاحتياطي النقدي لديك صحي للغاية. الإيرادات أعلى بكثير من النفقات الحالية.',
-        allGood: 'جميع الميزانيات تسير على الطريق الصحيح حالياً. لم يتم اكتشاف أي شذوذ حرج.'
+        budgetNearing: 'تنبيه: أنت تقترب من حد الميزانية لـ {category} (تم استخدام {percentage}%).',
+        criticalCashflow: 'حرج: نفقاتك تتجاوز دخلك حالياً. يوصى بمراجعة التدفق النقدي فوراً.',
+        healthyCashflow: 'ممتاز: الاحتياطي النقدي الخاص بك صحي للغاية. الدخل أعلى بكثير من النفقات الحالية.',
+        allGood: 'جميع الميزانيات على المسار الصحيح. لم يتم اكتشاف أي حالات شاذة.'
       }
+    },
+    bookings: {
+      title: 'تتبع الإشغال',
+      subtitle: 'إدارة الحجوزات وتتبع معدلات الإشغال عبر محفظتك العقارية.',
+      addBooking: 'إضافة حجز',
+      property: 'العقار',
+      guestName: 'اسم الضيف',
+      checkIn: 'تسجيل الدخول',
+      checkOut: 'تسجيل الخروج',
+      status: 'الحالة',
+      totalPrice: 'السعر الإجمالي',
+      confirmed: 'مؤكد',
+      pending: 'قيد الانتظار',
+      cancelled: 'ملغى',
+      saveBooking: 'حفظ الحجز',
+      cancel: 'إلغاء',
+      delete: 'حذف',
+      noBookings: 'لا توجد حجوزات. أضف حجزاً للبدء في تتبع الإشغال.',
+      selectProperty: 'اختر عقاراً...'
     }
   }
 };
