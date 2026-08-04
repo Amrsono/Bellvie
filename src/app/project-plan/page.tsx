@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2, Circle, Clock, ArrowRight, Pencil, Trash2 } from "lucide-react";
 import { PptExportButton } from "@/components/PptExportButton";
+import { ProjectAdviceApplet } from "@/components/ProjectAdviceApplet";
 
 const initialPhases = [
   {
@@ -163,6 +164,7 @@ export default function ProjectPlanPage() {
           </motion.div>
         ))}
       </div>
+      <ProjectAdviceApplet phases={phasesData} />
     </div>
   );
 }
