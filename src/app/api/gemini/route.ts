@@ -57,7 +57,9 @@ Format the output EXACTLY as a JSON array of objects with keys: "title", "price"
     
     const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
     if (!text) {
-      return NextResponse.json({ error: "Invalid response format from Gemini" }, { status: 500 });
+      console.error("Gemini Missing Text. Raw Data:", JSON.stringify(data, null, 2));
+      const reason = data?.candidates?.[0]?.finishReason || "Unknown";
+      return NextResponse.json({ error: `Invalid response format from Gemini (Finish Reason: ${reason}). Check Vercel logs for full data.` }, { status: 500 });
     }
 
     // Try parsing the JSON to ensure it's valid before sending to client
