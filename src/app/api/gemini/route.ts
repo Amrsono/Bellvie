@@ -17,40 +17,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Prompt is required" }, { status: 400 });
     }
 
-    // Dynamically find a valid model for this API key to avoid 404s
-    let targetModel = "gemini-1.5-flash"; // Default fallback
-    try {
-      const modelsRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`);
-      if (modelsRes.ok) {
-        const modelsData = await modelsRes.json();
-        const validModels = modelsData.models || [];
-        
-        // Find a model that supports generateContent and has "flash" in the name
-        const flashModel = validModels.find((m: any) => 
-          m.supportedGenerationMethods?.includes("generateContent") && 
-          m.name.includes("flash")
-        );
-        
-        if (flashModel) {
-          // Extract just the ID part, e.g., "models/gemini-1.5-flash" -> "gemini-1.5-flash"
-          targetModel = flashModel.name.replace("models/", "");
-          console.log("Dynamically selected model:", targetModel);
-        } else {
-          // Fallback to pro if no flash model is found
-          const proModel = validModels.find((m: any) => 
-            m.supportedGenerationMethods?.includes("generateContent") && 
-            m.name.includes("pro")
-          );
-          if (proModel) {
-             targetModel = proModel.name.replace("models/", "");
-             console.log("Dynamically selected model:", targetModel);
-          }
-        }
-      }
-    } catch (e) {
-      console.error("Failed to fetch models list, using fallback:", targetModel);
-    }
-
     const ai = new GoogleGenAI({ apiKey });
 
     const systemInstruction = `You are a specialized AI assistant that MUST search the web to answer user questions with up-to-date, real-world data (not mock data).
@@ -60,7 +26,7 @@ Do NOT include markdown formatting (like \`\`\`json) or any conversational text.
 Format the output EXACTLY as a JSON array of objects with keys: "title", "price", "description", "source", "url".`;
 
     const response = await ai.models.generateContent({
-      model: targetModel,
+      model: "gemini-3.6-flash",
       contents: prompt,
       config: {
         systemInstruction: systemInstruction,
