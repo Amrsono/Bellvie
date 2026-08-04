@@ -29,9 +29,11 @@ Format the output EXACTLY as a JSON array of objects with keys: "title", "price"
           contents: [
             { role: "user", parts: [{ text: systemPrompt + "\n\nQuery: " + prompt }] },
           ],
+          tools: [
+            { googleSearch: {} }
+          ],
           generationConfig: {
             temperature: 0.2,
-            responseMimeType: "application/json",
           }
         }),
       }
