@@ -1,0 +1,102 @@
+export const translations = {
+  en: {
+    nav: {
+      finances: 'Finances',
+      projectPlan: 'Project Plan',
+      aiSearch: 'AI Search',
+      settings: 'Settings',
+      logout: 'Logout',
+    },
+    finances: {
+      title: 'Financial Hub',
+      subtitle: 'AI-Powered financial management and insights.',
+      totalBalance: 'Total Balance',
+      totalSpent: 'Total Spent',
+      plannedBudget: 'Planned Budget',
+      budgetRemaining: 'Budget Remaining',
+      aiInsightsTitle: 'Gemini Financial Insights',
+      expenseBreakdown: 'Expense Breakdown',
+      cashflowTrends: 'Cashflow Trends',
+      transactionLedger: 'Transaction Ledger',
+      addEntry: 'Add Entry',
+      refId: 'Ref ID',
+      category: 'Category',
+      date: 'Date',
+      status: 'Status',
+      amount: 'Amount',
+      actions: 'Actions',
+      noTransactions: 'NO TRANSACTIONS FOUND // CLICK ADD ENTRY TO INITIALIZE LEDGER',
+      editEntry: 'Edit Entry',
+      newEntry: 'New Entry',
+      type: 'Type',
+      expense: 'Expense',
+      income: 'Income',
+      paid: 'Paid',
+      cleared: 'Cleared',
+      pending: 'Pending',
+      categoryPlaceholder: 'e.g. Server Hosting',
+      amountLabel: 'Amount (EGP)',
+      cancel: 'Cancel',
+      saveChanges: 'Save Changes',
+      executeEntry: 'Execute Entry',
+      insights: {
+        budgetOverrun: 'Warning: You have exceeded your planned budget for {category} by EGP {amount}.',
+        budgetNearing: 'Caution: You are nearing your budget limit for {category} ({percentage}% used).',
+        criticalCashflow: 'Critical: Your expenses currently exceed your income. Immediate cashflow review recommended.',
+        healthyCashflow: 'Excellent: Your cash reserve is highly healthy. Income is well above current expenses.',
+        allGood: 'All budgets are currently on track. No critical anomalies detected.'
+      }
+    }
+  },
+  ar: {
+    nav: {
+      finances: 'المالية',
+      projectPlan: 'خطة المشروع',
+      aiSearch: 'البحث بالذكاء الاصطناعي',
+      settings: 'الإعدادات',
+      logout: 'تسجيل الخروج',
+    },
+    finances: {
+      title: 'المركز المالي',
+      subtitle: 'إدارة مالية وتحليلات مدعومة بالذكاء الاصطناعي.',
+      totalBalance: 'إجمالي الرصيد',
+      totalSpent: 'إجمالي المنصرف',
+      plannedBudget: 'الميزانية المخططة',
+      budgetRemaining: 'الميزانية المتبقية',
+      aiInsightsTitle: 'رؤى Gemini المالية',
+      expenseBreakdown: 'تفصيل النفقات',
+      cashflowTrends: 'اتجاهات التدفق النقدي',
+      transactionLedger: 'دفتر المعاملات',
+      addEntry: 'إضافة معاملة',
+      refId: 'رقم المرجع',
+      category: 'الفئة',
+      date: 'التاريخ',
+      status: 'الحالة',
+      amount: 'المبلغ',
+      actions: 'الإجراءات',
+      noTransactions: 'لا توجد معاملات // انقر على إضافة معاملة للبدء',
+      editEntry: 'تعديل المعاملة',
+      newEntry: 'معاملة جديدة',
+      type: 'النوع',
+      expense: 'مصروف',
+      income: 'إيراد',
+      paid: 'مدفوع',
+      cleared: 'تمت التسوية',
+      pending: 'قيد الانتظار',
+      categoryPlaceholder: 'مثل: استضافة الخوادم',
+      amountLabel: 'المبلغ (جنيه مصري)',
+      cancel: 'إلغاء',
+      saveChanges: 'حفظ التغييرات',
+      executeEntry: 'تنفيذ المعاملة',
+      insights: {
+        budgetOverrun: 'تحذير: لقد تجاوزت الميزانية المخططة لـ {category} بمقدار {amount} جنيه مصري.',
+        budgetNearing: 'تنبيه: أنت تقترب من الحد الأقصى لميزانية {category} (تم استخدام {percentage}%).',
+        criticalCashflow: 'حرج: نفقاتك الحالية تتجاوز إيراداتك. نوصي بمراجعة التدفق النقدي فوراً.',
+        healthyCashflow: 'ممتاز: الاحتياطي النقدي لديك صحي للغاية. الإيرادات أعلى بكثير من النفقات الحالية.',
+        allGood: 'جميع الميزانيات تسير على الطريق الصحيح حالياً. لم يتم اكتشاف أي شذوذ حرج.'
+      }
+    }
+  }
+};
+
+export type TranslationsType = typeof translations.en;

@@ -1,26 +1,174 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
+  --color-obsidian: var(--obsidian);
+  --color-deep-space: var(--deep-space);
+  --color-neon-blue: var(--neon-blue);
+  --color-quantum-purple: var(--quantum-purple);
+  --color-plasma-pink: var(--plasma-pink);
+  --color-electric-cyan: var(--electric-cyan);
+  --color-solar-yellow: var(--solar-yellow);
+  --color-cyber-green: var(--cyber-green);
+  
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --obsidian: #0a0a0f;
+    --deep-space: #12121a;
+    --neon-blue: #00d4ff;
+    --quantum-purple: #b300ff;
+    --plasma-pink: #ff00ff;
+    --electric-cyan: #00fff5;
+    --solar-yellow: #ffeb3b;
+    --cyber-green: #00ff88;
+
+    /* Light Theme (Default) */
+    --background: #ffffff;
+    --foreground: #12121a;
+  }
+
+  /* Dark / Cyberpunk Theme */
+  .dark {
+    --background: var(--obsidian);
+    --foreground: #f0f0f5;
+  }
+
+  /* Funky Theme */
+  .funky {
+    --background: #1a0b2e;
+    --foreground: #fff0f5;
+    --neon-blue: #ff007f;
+    --quantum-purple: #00ffcc;
+    --plasma-pink: #ffff00;
   }
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+/* --- Custom Utilities --- */
+
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .dark .glass {
+    background: rgba(10, 10, 15, 0.6);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+  }
+
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .dark .glass-strong {
+    background: rgba(10, 10, 15, 0.8);
+    border: 1px solid rgba(0, 212, 255, 0.4);
+  }
+
+  .neon-glow-blue {
+    box-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue);
+  }
+
+  .neon-glow-purple {
+    box-shadow: 0 0 10px var(--quantum-purple), 0 0 20px var(--quantum-purple);
+  }
+  
+  .neon-glow-pink {
+    box-shadow: 0 0 10px var(--plasma-pink), 0 0 20px var(--plasma-pink);
+  }
+
+  .neon-text-blue {
+    text-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue);
+  }
+
+  .neon-text-purple {
+    text-shadow: 0 0 5px var(--quantum-purple), 0 0 10px var(--quantum-purple);
+  }
+
+  .gradient-cyber {
+    background: linear-gradient(135deg, var(--neon-blue), var(--quantum-purple));
+  }
+
+  .gradient-mesh {
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(0,212,255,0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(179,0,255,0.15) 0px, transparent 50%);
+  }
+
+  .gradient-border {
+    position: relative;
+    background-clip: padding-box;
+    border: 2px solid transparent;
+  }
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(135deg, var(--neon-blue), var(--quantum-purple));
+  }
+
+  .text-gradient {
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-image: linear-gradient(135deg, var(--neon-blue), var(--plasma-pink));
+  }
+
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px -10px var(--neon-blue);
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-slow 4s ease-in-out infinite;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--deep-space);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--quantum-purple);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-blue);
 }
