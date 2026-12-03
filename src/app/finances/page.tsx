@@ -12,13 +12,13 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Legend, ResponsiveContainer 
 } from "recharts";
 import { useTranslation } from "@/hooks/useTranslation";
-import { useFinancesStore, Transaction } from "@/store/useFinancesStore";
+import { useFinancesStore, Transaction, AREA_FORECASTS, ProjectArea } from "@/store/useFinancesStore";
 
 const COLORS = ['#00F0FF', '#FF0055', '#39FF14', '#B026FF', '#FFD700', '#FF8C00'];
 
 export default function FinancesPage() {
   const { t } = useTranslation();
-  const { transactions = [], setTransactions, budgets = [], setBudgets } = useFinancesStore() || {};
+  const { transactions = [], setTransactions, budgets = [], setBudgets, selectedArea = "sheikh-zayed", setSelectedArea } = useFinancesStore() || {};
   const [mounted, setMounted] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -341,11 +341,35 @@ export default function FinancesPage() {
         transition={{ delay: 0.65 }}
         className="glass rounded-2xl p-6 mb-12 border border-white/5 shadow-xl"
       >
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl font-bold font-mono tracking-tight text-white/90 flex items-center gap-2">
-            <Target className="w-5 h-5 text-quantum-purple" />
-            {t.finances.categoryBudgets || "Capex & Operating Budgets (EGP)"}
-          </h2>
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 className="text-xl font-bold font-mono tracking-tight text-white/90 flex items-center gap-2">
+              <Target className="w-5 h-5 text-quantum-purple" />
+              {t.finances.categoryBudgets || "Capex & Operating Budgets (EGP)"}
+            </h2>
+            <p className="text-xs text-foreground/60 mt-1">
+              {AREA_FORECASTS[selectedArea]?.landPricePerSqm} • Target ADR: {AREA_FORECASTS[selectedArea]?.targetAdrEgp}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {(Object.keys(AREA_FORECASTS) as ProjectArea[]).map((areaKey) => {
+              const area = AREA_FORECASTS[areaKey];
+              const isActive = selectedArea === areaKey;
+              return (
+                <button
+                  key={areaKey}
+                  onClick={() => setSelectedArea(areaKey)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border ${
+                    isActive
+                      ? "bg-neon-blue text-black border-neon-blue shadow-[0_0_15px_rgba(0,212,255,0.3)]"
+                      : "bg-black/40 text-foreground/70 border-white/10 hover:border-neon-blue/40 hover:text-white"
+                  }`}
+                >
+                  {area.nameEn}
+                </button>
+              );
+            })}
+          </div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {safeBudgets.map((budget) => {

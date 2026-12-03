@@ -3,7 +3,7 @@
 import { FileText, Download, Loader2 } from "lucide-react";
 import { useState } from "react";
 import pptxgen from "pptxgenjs";
-import { useFinancesStore } from "@/store/useFinancesStore";
+import { useFinancesStore, AREA_FORECASTS, ProjectArea } from "@/store/useFinancesStore";
 import { usePortfolioStore } from "@/store/usePortfolioStore";
 import { useProjectPlanStore, Phase } from "@/store/useProjectPlanStore";
 import { useBookingsStore } from "@/store/useBookingsStore";
@@ -11,7 +11,7 @@ import { useTranslation } from "@/hooks/useTranslation";
 
 export function PptExportButton({ title, data }: { title?: string, data?: any }) {
   const [isExporting, setIsExporting] = useState(false);
-  const { transactions = [], budgets = [] } = useFinancesStore();
+  const { transactions = [], budgets = [], selectedArea = "sheikh-zayed" } = useFinancesStore();
   const { properties = [] } = usePortfolioStore();
   const { phasesData } = useProjectPlanStore();
   const { bookings = [] } = useBookingsStore();
@@ -164,6 +164,108 @@ export function PptExportButton({ title, data }: { title?: string, data?: any })
           fontSize: 10
         });
       }
+
+      // Slide: West Cairo Area Forecasts Comparison (Sheikh Zayed, October Gardens, New October)
+      const areaSlide = pres.addSlide({ masterName: "Master" });
+      areaSlide.addText("West Cairo Area Forecasts (500 m² Plot • G+3 Boutique Hotel)", {
+        x: 0.5, y: 0.95, fontSize: 18, bold: true, color: "00D4FF"
+      });
+      areaSlide.addText(`Active Selected Area: ${AREA_FORECASTS[selectedArea]?.nameEn || "Sheikh Zayed / New Zayed"}`, {
+        x: 0.5, y: 1.3, fontSize: 11, color: "B300FF", bold: true
+      });
+
+      const areaRows: pptxgen.TableRow[] = [
+        [
+          { text: "Area", options: { bold: true, fill: { color: "12121A" }, color: "FFFFFF" } },
+          { text: "Land Price / m²", options: { bold: true, fill: { color: "12121A" }, color: "FFFFFF" } },
+          { text: "Est. Total Capex", options: { bold: true, fill: { color: "12121A" }, color: "FFFFFF" } },
+          { text: "Target Airbnb ADR", options: { bold: true, fill: { color: "12121A" }, color: "FFFFFF" } },
+          { text: "Market Positioning", options: { bold: true, fill: { color: "12121A" }, color: "FFFFFF" } },
+        ],
+        ...(Object.keys(AREA_FORECASTS) as ProjectArea[]).map((key) => {
+          const area = AREA_FORECASTS[key];
+          const areaTotal = area.budgets.reduce((s, b) => s + b.planned, 0);
+          return [
+            { text: area.nameEn, options: { bold: true, color: key === selectedArea ? "00FF88" : "FFFFFF" } },
+            { text: area.landPricePerSqm, options: { color: "FFFFFF" } },
+            { text: formatEgp(areaTotal), options: { bold: true, color: "00D4FF" } },
+            { text: area.targetAdrEgp, options: { color: "00FF88" } },
+            { text: area.notes, options: { color: "CCCCCC" } },
+          ];
+        }),
+      ];
+
+      areaSlide.addTable(areaRows, {
+        x: 0.5,
+        y: 1.7,
+        w: 9,
+        colW: [1.5, 2.1, 1.5, 1.5, 2.4],
+        fill: { color: "1E1E2A" },
+        border: { pt: 0.75, color: "2E2E42" },
+        fontSize: 9.5
+      });
+
+      // Slide: Where the Numbers Come From (Egyptian Market Basis & Realism)
+      const basisSlide = pres.addSlide({ masterName: "Master" });
+      basisSlide.addText("Where the Numbers Come From — Egyptian Market Basis (2025/2026)", {
+        x: 0.5, y: 0.95, fontSize: 17, bold: true, color: "00D4FF"
+      });
+      basisSlide.addText("Benchmark assumption: 450–500 m² plot, Basement + Ground + 3 floors (~1,000–1,200 m² BUA, 8–10 suites)", {
+        x: 0.5, y: 1.28, fontSize: 10, color: "AAAAAA"
+      });
+
+      const basisRows: pptxgen.TableRow[] = [
+        [
+          { text: "Category", options: { bold: true, fill: { color: "12121A" }, color: "FFFFFF" } },
+          { text: "Real Egyptian Market Basis (2025/2026)", options: { bold: true, fill: { color: "12121A" }, color: "FFFFFF" } },
+          { text: "Realism Verdict", options: { bold: true, fill: { color: "12121A" }, color: "FFFFFF" } },
+        ],
+        [
+          { text: "Land Acquisition", options: { bold: true, color: "FFFFFF" } },
+          { text: "New Zayed: 11k–15k/m² (6M–10M) | Oct. Gardens: 11k–15k/m² (5.5M–7.5M) | New Oct: 10k–16k/m² (5M–8M) | Old Zayed: 25k–50k+/m²", options: { color: "CCCCCC" } },
+          { text: "Realistic for New Zayed / Oct. Gardens / New Oct.; higher in Old Zayed", options: { color: "00D4FF" } },
+        ],
+        [
+          { text: "Legal, NUCA & Permits", options: { bold: true, color: "FFFFFF" } },
+          { text: "2.5% Real Estate Tax + lawyer (~1%) + soil test + Syndicate consultant + Moganyaa + NUCA permit & 3-phase/water/gas meters (500k–850k)", options: { color: "CCCCCC" } },
+          { text: "Realistic", options: { color: "00FF88", bold: true } },
+        ],
+        [
+          { text: "Excavation & Concrete", options: { bold: true, color: "FFFFFF" } },
+          { text: "Rebar 39k–44.2k EGP/ton, cement 3.8k–4.2k EGP/ton; skeleton runs ~3,500–4,500 EGP/m² across 1,000–1,200 m² BUA (3.8M–5.4M)", options: { color: "CCCCCC" } },
+          { text: "Realistic (Spot-on)", options: { color: "00FF88", bold: true } },
+        ],
+        [
+          { text: "Masonry & MEP Rough-ins", options: { bold: true, color: "FFFFFF" } },
+          { text: "Bricks, plastering, insulation, plumbing/electrical rough-ins + 4–5 stop passenger elevator (~750k–1.1M EGP alone)", options: { color: "CCCCCC" } },
+          { text: "Realistic (tight if VRF AC included)", options: { color: "FFEB3B" } },
+        ],
+        [
+          { text: "Finishing & Facade", options: { bold: true, color: "FFFFFF" } },
+          { text: "Mid-grade 2.5k–5k/m²; Hotel Super Lux (porcelain, Alumetal, ACs, facade, Civil Defense) 5k–9k/m² (4.5M–7M+)", options: { color: "CCCCCC" } },
+          { text: "Updated to 4.5M–4.8M EGP baseline", options: { color: "00FF88", bold: true } },
+        ],
+        [
+          { text: "Hotel Furniture & Smart Setup", options: { bold: true, color: "FFFFFF" } },
+          { text: "~210k–260k EGP/suite for 8–10 suites (Damietta/local custom furniture, ACs, kitchenettes, smart TVs & smart locks)", options: { color: "CCCCCC" } },
+          { text: "Realistic (local sourcing)", options: { color: "00FF88", bold: true } },
+        ],
+        [
+          { text: "Marketing & Launch Ops", options: { bold: true, color: "FFFFFF" } },
+          { text: "Pro photography/3D tour, branding, initial GCC/Meta ads & initial housekeeping/staffing (200k–350k EGP)", options: { color: "CCCCCC" } },
+          { text: "Realistic", options: { color: "00FF88", bold: true } },
+        ],
+      ];
+
+      basisSlide.addTable(basisRows, {
+        x: 0.4,
+        y: 1.6,
+        w: 9.2,
+        colW: [1.8, 5.4, 2.0],
+        fill: { color: "1E1E2A" },
+        border: { pt: 0.75, color: "2E2E42" },
+        fontSize: 8.5
+      });
 
       // Save the presentation
       await pres.writeFile({ fileName: `Bellvie_SheikhZayed_Report_${new Date().getTime()}.pptx` });
