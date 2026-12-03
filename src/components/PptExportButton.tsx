@@ -5,31 +5,47 @@ import { useState } from "react";
 import pptxgen from "pptxgenjs";
 import { useFinancesStore } from "@/store/useFinancesStore";
 import { usePortfolioStore } from "@/store/usePortfolioStore";
-import { useProjectPlanStore } from "@/store/useProjectPlanStore";
+import { useProjectPlanStore, Phase } from "@/store/useProjectPlanStore";
 import { useBookingsStore } from "@/store/useBookingsStore";
+import { useTranslation } from "@/hooks/useTranslation";
 
 export function PptExportButton({ title, data }: { title?: string, data?: any }) {
   const [isExporting, setIsExporting] = useState(false);
   const { transactions = [], budgets = [] } = useFinancesStore();
   const { properties = [] } = usePortfolioStore();
-  const { phasesData = [] } = useProjectPlanStore();
+  const { phasesData } = useProjectPlanStore();
   const { bookings = [] } = useBookingsStore();
+  const { t } = useTranslation();
 
   const handleExport = async () => {
     setIsExporting(true);
     try {
-      await new Promise(resolve => setTimeout(resolve, 600));
+      await new Promise(resolve => setTimeout(resolve, 400));
       
       const pres = new pptxgen();
       const formatEgp = (val: number) =>
         new Intl.NumberFormat("en-US", { style: "currency", currency: "EGP", maximumFractionDigits: 0 }).format(val);
 
+      const activePhases: Phase[] =
+        Array.isArray(data) && data.length > 0
+          ? data
+          : phasesData && phasesData.length > 0
+            ? phasesData
+            : t.projectPlan.phases.map((p: any, idx: number) => ({
+                title: p.title,
+                status: idx === 0 ? "in-progress" : "pending",
+                tasks: p.tasks.map((name: string, tIdx: number) => ({
+                  name,
+                  status: idx === 0 && tIdx === 0 ? "active" : "pending",
+                })),
+              }));
+
       const totalBudget = budgets.reduce((sum, b) => sum + (b?.planned || 0), 0);
       const totalSpent = transactions.filter(t => t.type === "Expense").reduce((sum, t) => sum + (t?.amount || 0), 0);
       const totalIncome = transactions.filter(t => t.type === "Income").reduce((sum, t) => sum + (t?.amount || 0), 0);
-      const totalTasks = (phasesData || []).reduce((acc, p) => acc + (p.tasks?.length || 0), 0);
-      const doneTasks = (phasesData || []).reduce(
-        (acc, p) => acc + (p.tasks?.filter(t => t.status === "done").length || 0),
+      const totalTasks = activePhases.reduce((acc, p) => acc + (p.tasks?.length || 0), 0);
+      const doneTasks = activePhases.reduce(
+        (acc, p) => acc + (p.tasks?.filter(task => task.status === "done").length || 0),
         0
       );
       const confirmedBookings = bookings.filter(b => b.status === "Confirmed").length;
@@ -53,11 +69,11 @@ export function PptExportButton({ title, data }: { title?: string, data?: any })
         x: 1, y: 3.1, w: "80%", fontSize: 16, color: "B300FF"
       });
 
-      // Slide 2: Data Summary
+      // Slide 2: Executive Summary
       const slide2 = pres.addSlide({ masterName: "Master" });
       slide2.addText("Executive Summary (Egyptian Market / EGP)", { x: 0.5, y: 1, fontSize: 22, bold: true, color: "00D4FF" });
       
-      const tableData = [
+      const summaryRows: pptxgen.TableRow[] = [
         [{ text: "Metric", options: { bold: true, fill: { color: "12121A" }, color: "FFFFFF" } }, 
          { text: "Value", options: { bold: true, fill: { color: "12121A" }, color: "FFFFFF" } }],
         [{ text: "Project Model" }, { text: "Land Acquisition & Ground-Up Airbnb Hotel (Sheikh Zayed)" }],
@@ -69,7 +85,85 @@ export function PptExportButton({ title, data }: { title?: string, data?: any })
         [{ text: "Confirmed Bookings" }, { text: `${confirmedBookings}` }]
       ];
 
-      slide2.addTable(tableData, { x: 0.5, y: 1.7, w: 9, fill: { color: "2A2A35" }, color: "FFFFFF", border: { pt: 1, color: "00D4FF" } });
+      slide2.addTable(summaryRows, { x: 0.5, y: 1.6, w: 9, fill: { color: "1E1E2A" }, color: "FFFFFF", border: { pt: 1, color: "00D4FF" }, fontSize: 12 });
+
+      // Slides 3+: Master Construction & Hotel Plan (2 phases per slide)
+      for (let i = 0; i < activePhases.length; i += 2) {
+        const planSlide = pres.addSlide({ masterName: "Master" });
+        const slideNum = Math.floor(i / 2) + 1;
+        const totalPlanSlides = Math.ceil(activePhases.length / 2);
+        planSlide.addText(
+          `Master Construction & Hotel Plan (${slideNum}/${totalPlanSlides})`,
+          { x: 0.5, y: 0.95, fontSize: 20, bold: true, color: "00D4FF" }
+        );
+
+        const chunk = activePhases.slice(i, i + 2);
+        chunk.forEach((phase, idx) => {
+          const yOffset = idx === 0 ? 1.55 : 3.55;
+          const phaseRows: pptxgen.TableRow[] = [
+            [
+              { text: phase.title, options: { bold: true, fill: { color: "12121A" }, color: "00D4FF", colspan: 2 } }
+            ],
+            ...(phase.tasks || []).map((task) => {
+              const statusLabel =
+                task.status === "done" ? "DONE" : task.status === "active" ? "ACTIVE" : "PENDING";
+              const statusColor =
+                task.status === "done" ? "00FF88" : task.status === "active" ? "00D4FF" : "AAAAAA";
+              return [
+                { text: task.name, options: { color: task.status === "done" ? "999999" : "FFFFFF" } },
+                { text: statusLabel, options: { bold: true, color: statusColor, align: "center" as const } }
+              ];
+            })
+          ];
+
+          planSlide.addTable(phaseRows, {
+            x: 0.5,
+            y: yOffset,
+            w: 9,
+            colW: [7.4, 1.6],
+            fill: { color: "1E1E2A" },
+            border: { pt: 0.75, color: "2E2E42" },
+            fontSize: 10
+          });
+        });
+      }
+
+      // Final Slide: Capex & Operating Budgets Breakdown
+      if (budgets.length > 0) {
+        const budgetSlide = pres.addSlide({ masterName: "Master" });
+        budgetSlide.addText("Capex & Operating Budgets (EGP)", { x: 0.5, y: 0.95, fontSize: 20, bold: true, color: "00D4FF" });
+
+        const budgetRows: pptxgen.TableRow[] = [
+          [
+            { text: "Category", options: { bold: true, fill: { color: "12121A" }, color: "FFFFFF" } },
+            { text: "Planned", options: { bold: true, fill: { color: "12121A" }, color: "FFFFFF" } },
+            { text: "Spent", options: { bold: true, fill: { color: "12121A" }, color: "FFFFFF" } },
+            { text: "Used", options: { bold: true, fill: { color: "12121A" }, color: "FFFFFF" } },
+          ],
+          ...budgets.map((b) => {
+            const spent = transactions
+              .filter(trx => trx.type === "Expense" && trx.category === b.category)
+              .reduce((sum, trx) => sum + (trx.amount || 0), 0);
+            const pct = b.planned > 0 ? Math.round((spent / b.planned) * 100) : 0;
+            return [
+              { text: b.category, options: { color: "FFFFFF" } },
+              { text: formatEgp(b.planned), options: { color: "FFFFFF" } },
+              { text: formatEgp(spent), options: { color: spent > b.planned ? "FF0055" : "00FF88" } },
+              { text: `${pct}%`, options: { color: pct >= 100 ? "FF0055" : "00D4FF", align: "center" as const } },
+            ];
+          })
+        ];
+
+        budgetSlide.addTable(budgetRows, {
+          x: 0.5,
+          y: 1.55,
+          w: 9,
+          colW: [4.5, 1.7, 1.7, 1.1],
+          fill: { color: "1E1E2A" },
+          border: { pt: 0.75, color: "2E2E42" },
+          fontSize: 10
+        });
+      }
 
       // Save the presentation
       await pres.writeFile({ fileName: `Bellvie_SheikhZayed_Report_${new Date().getTime()}.pptx` });

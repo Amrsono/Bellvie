@@ -92,7 +92,7 @@ export default function ProjectPlanPage() {
           >
             {t.projectPlan.resetPlan || "Reset Default Plan"}
           </button>
-          <PptExportButton title={t.projectPlan.title} />
+          <PptExportButton title={t.projectPlan.title} data={phasesData} />
         </div>
       </div>
 
