@@ -212,7 +212,7 @@ export default function FinancesPage() {
           </h1>
           <p className="text-foreground/70 text-lg">{t.finances.subtitle}</p>
         </div>
-        <PptExportButton title="Sheikh Zayed Land & Hotel Financial Report" />
+        <PptExportButton title="Bellvie Hotel Report" />
       </div>
 
       {/* KPI Header */}

@@ -169,7 +169,7 @@ export function DashboardSection() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-12 gap-4">
           <h2 className="text-3xl font-bold">Project Overview</h2>
-          <PptExportButton title="Sheikh Zayed Land & Boutique Hotel Report" />
+          <PptExportButton title="Bellvie Hotel Report" />
         </div>
 
         {/* Stats Grid */}
