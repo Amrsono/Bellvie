@@ -43,7 +43,7 @@ export function ProductsSection() {
     } else {
       setEditingId(null);
       setFormData({
-        title: "", badge: "New", price: "$0/night", size: SIZES[0].value, gradient: GRADIENTS[0].value, stars: 5
+        title: "", badge: "New", price: "0 EGP/night", size: SIZES[0].value, gradient: GRADIENTS[0].value, stars: 5
       });
     }
     setIsModalOpen(true);
@@ -93,8 +93,8 @@ export function ProductsSection() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col sm:flex-row items-end justify-between mb-12 gap-4">
           <div>
-            <h2 className="text-4xl font-bold mb-2">Property Portfolio</h2>
-            <p className="text-foreground/70">Manage your Sheikh Zayed properties.</p>
+            <h2 className="text-4xl font-bold mb-2">Planned Hotel Suites</h2>
+            <p className="text-foreground/70">Design and price your Sheikh Zayed Airbnb boutique hotel units.</p>
           </div>
           <div className="flex items-center gap-4">
             <button 
@@ -201,7 +201,7 @@ export function ProductsSection() {
                       value={formData.title}
                       onChange={(e) => setFormData({...formData, title: e.target.value})}
                       className="w-full bg-black/50 border border-white/10 rounded-lg p-3 outline-none focus:border-neon-blue transition-colors text-white text-sm"
-                      placeholder="e.g. Premium Flat A"
+                      placeholder="e.g. Executive Suite 101"
                       required
                     />
                   </div>
@@ -249,7 +249,7 @@ export function ProductsSection() {
                       value={formData.price}
                       onChange={(e) => setFormData({...formData, price: e.target.value})}
                       className="w-full bg-black/50 border border-white/10 rounded-lg p-3 outline-none focus:border-neon-blue transition-colors text-white text-sm"
-                      placeholder="e.g. $150/night"
+                      placeholder="e.g. 4,500 EGP/night"
                       required
                     />
                   </div>

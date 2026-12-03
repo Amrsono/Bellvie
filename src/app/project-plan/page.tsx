@@ -17,10 +17,10 @@ export default function ProjectPlanPage() {
   const getInitialPhases = (): Phase[] => {
     return t.projectPlan.phases.map((phase: any, index: number) => ({
       title: phase.title,
-      status: (index === 0 ? "completed" : index === 1 ? "in-progress" : "pending") as Phase["status"],
+      status: (index === 0 ? "in-progress" : "pending") as Phase["status"],
       tasks: phase.tasks.map((taskName: string, tIndex: number) => ({
         name: taskName,
-        status: (index === 0 ? "done" : index === 1 && tIndex === 0 ? "done" : index === 1 && tIndex === 1 ? "active" : "pending") as "done" | "active" | "pending"
+        status: (index === 0 && tIndex === 0 ? "active" : "pending") as "done" | "active" | "pending"
       }))
     }));
   };
@@ -31,6 +31,12 @@ export default function ProjectPlanPage() {
       setPhasesData(getInitialPhases());
     }
   }, [phasesData, setPhasesData]);
+
+  const handleResetPlan = () => {
+    if (window.confirm(t.projectPlan.confirmReset || "Reset project plan to default Egyptian ground-up construction phases?")) {
+      setPhasesData(getInitialPhases());
+    }
+  };
 
   if (!mounted || !phasesData) return null;
 
@@ -79,10 +85,18 @@ export default function ProjectPlanPage() {
           <h1 className="text-4xl font-bold mb-2 text-gradient">{t.projectPlan.title}</h1>
           <p className="text-foreground/70">{t.projectPlan.subtitle}</p>
         </div>
-        <PptExportButton title={t.projectPlan.title} />
+        <div className="flex items-center gap-3">
+          <button
+            onClick={handleResetPlan}
+            className="px-4 py-2 glass rounded-lg text-xs font-bold uppercase tracking-wider text-foreground/70 hover:text-neon-blue hover:border-neon-blue/40 border border-white/10 transition-colors cursor-pointer"
+          >
+            {t.projectPlan.resetPlan || "Reset Default Plan"}
+          </button>
+          <PptExportButton title={t.projectPlan.title} />
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {phasesData.map((phase, i) => (
           <motion.div
             key={i}

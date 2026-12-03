@@ -59,10 +59,10 @@ Format the output EXACTLY as a JSON array of objects with keys: "title", "price"
   return (
     <div className="max-w-6xl mx-auto px-6 py-12">
       <div className="text-center mb-12">
-        <h1 className="text-4xl md:text-5xl font-bold mb-4 text-gradient">Gemini Property Radar</h1>
+        <h1 className="text-4xl md:text-5xl font-bold mb-4 text-gradient">Gemini Land & Plot Radar</h1>
         <p className="text-foreground/70 max-w-2xl mx-auto">
-          Describe the exact type of building or flat you're looking for in Sheikh Zayed. 
-          Our AI will scour the web (Dubizzle/OLX, Property Finder, Google) to bring you the best matches.
+          Describe the exact land plot you're looking for in Sheikh Zayed or New Zayed to build your Airbnb boutique hotel. 
+          Our AI will scour Egyptian real estate portals (Dubizzle/OLX, Property Finder, Aqarmap, Google) for matching plots.
         </p>
       </div>
 
@@ -72,7 +72,7 @@ Format the output EXACTLY as a JSON array of objects with keys: "title", "price"
         <textarea
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
-          placeholder="e.g., A 3-floor building in Sheikh Zayed, close to Arkan Plaza, budget around 15M EGP..."
+          placeholder="e.g., Empty residential/mixed-use land plot 450-600 sqm in Sheikh Zayed or New Zayed, licensed for Basement + Ground + 3 floors, budget 10M-15M EGP..."
           className="w-full bg-transparent border-none focus:outline-none p-6 text-lg resize-none min-h-[120px] md:min-h-0 text-foreground placeholder:text-foreground/40"
           rows={3}
         />

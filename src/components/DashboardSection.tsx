@@ -7,6 +7,7 @@ import { useProjectPlanStore } from "@/store/useProjectPlanStore";
 import { usePortfolioStore } from "@/store/usePortfolioStore";
 import { useBookingsStore } from "@/store/useBookingsStore";
 import { useState, useEffect, useMemo } from "react";
+import { PptExportButton } from "@/components/PptExportButton";
 
 export function DashboardSection() {
   const [mounted, setMounted] = useState(false);
@@ -155,8 +156,8 @@ export function DashboardSection() {
 
 
   const stats = [
-    { label: "Total Budget", value: totalBudget, icon: DollarSign, color: "text-cyber-green" },
-    { label: "Properties", value: `${properties.length} Flats`, icon: Home, color: "text-neon-blue" },
+    { label: "Total Capex Budget", value: totalBudget, icon: DollarSign, color: "text-cyber-green" },
+    { label: "Planned Suites", value: `${properties.length} Suites`, icon: Home, color: "text-neon-blue" },
     { label: "Occupancy Rate", value: `${occupancyStats.daily}%`, subValue: `${occupancyStats.monthly}% this month`, icon: Users, color: "text-plasma-pink" },
     { label: "Tasks Done", value: `${taskStats.done}/${taskStats.total}`, icon: CheckCircle, color: "text-quantum-purple" },
   ];
@@ -168,9 +169,7 @@ export function DashboardSection() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-12 gap-4">
           <h2 className="text-3xl font-bold">Project Overview</h2>
-          <button className="px-6 py-2 glass rounded-lg text-sm hover-lift text-neon-blue font-bold">
-            Generate Report
-          </button>
+          <PptExportButton title="Sheikh Zayed Land & Boutique Hotel Report" />
         </div>
 
         {/* Stats Grid */}

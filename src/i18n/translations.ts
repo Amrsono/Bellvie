@@ -10,37 +10,49 @@ export const translations = {
       logout: 'Logout',
     },
     projectPlan: {
-      title: 'Master Project Plan',
-      subtitle: 'Track the timeline from acquisition to first Airbnb booking.',
+      title: 'Master Construction & Hotel Plan',
+      subtitle: 'Track every milestone from Sheikh Zayed land acquisition & NUCA permits to your first Airbnb guest.',
       addNewTask: 'Add New Task',
       enterNewTask: 'Enter new task name:',
       editTask: 'Edit task name:',
       confirmDelete: 'Are you sure you want to delete this task?',
+      resetPlan: 'Reset Default Plan',
+      confirmReset: 'Reset project plan to default Egyptian ground-up construction phases?',
       phases: [
         {
-          title: "Phase 1: Acquisition",
+          title: "Phase 1: Land Acquisition & Legal",
           tasks: [
-            "Scout Sheikh Zayed for 2-3 floor buildings",
-            "Initial property inspection & appraisal",
-            "Negotiate purchase price & close deal"
+            "Scout empty land plots in Sheikh Zayed / New Zayed (400-600 m²)",
+            "Verify allocation deed & zero violations at Sheikh Zayed Authority (جهاز المدينة)",
+            "Legal due diligence, 2.5% real estate tax & Shahr El-Aqary / Seha w Nafaz",
+            "Close land deal & sign handover minutes (محضر الاستلام)"
           ]
         },
         {
-          title: "Phase 2: Renovation & Furnishing",
+          title: "Phase 2: Engineering & NUCA Permits",
           tasks: [
-            "Hire contractor for apartment subdivisions (8-10 units)",
-            "Complete plumbing and electrical rough-ins",
-            "Interior design and smart home setup",
-            "Purchase perfect furniture & appliances"
+            "Soil testing (جسّات التربة) & topographic survey (الرفع المساحي)",
+            "Syndicate-stamped architectural, structural & MEP plans (8-10 suites)",
+            "Obtain Building Permit & Moganyaa insurance (تراخيص البناء + المجمعة العشرية)",
+            "Apply for water, 3-phase electricity & natural gas meters"
           ]
         },
         {
-          title: "Phase 3: Launch & Marketing",
+          title: "Phase 3: Ground-Up Construction & Finishing",
           tasks: [
-            "Professional real estate photography",
-            "Create optimized Airbnb listings",
-            "Launch targeted ads in GCC and Europe",
-            "Secure first 5 bookings"
+            "Excavation, foundations & reinforced concrete skeleton (الحفر والهيكل الخرساني)",
+            "Masonry walls, thermal/waterproofing & elevator shaft (المباني والعزل والمصعد)",
+            "MEP rough-ins: plumbing, electrical, central AC & smart lock wiring",
+            "Turnkey hotel finishing, Alumetal facade & Civil Defense fire safety"
+          ]
+        },
+        {
+          title: "Phase 4: Furnishing, Licensing & Launch",
+          tasks: [
+            "Custom hotel furniture, appliances & smart-home automation",
+            "Hospitality & guest security registration (إخطار السياحة والمباحث)",
+            "Professional photography & Airbnb / Booking.com listings",
+            "Launch GCC & Europe targeted ads and secure first 5 bookings"
           ]
         }
       ],
@@ -60,6 +72,7 @@ export const translations = {
       aiInsightsTitle: 'Gemini Financial Insights',
       expenseBreakdown: 'Expense Breakdown',
       cashflowTrends: 'Cashflow Trends',
+      categoryBudgets: 'Capex & Operating Budgets (EGP)',
       transactionLedger: 'Transaction Ledger',
       addEntry: 'Add Entry',
       refId: 'Ref ID',
@@ -77,7 +90,7 @@ export const translations = {
       paid: 'Paid',
       cleared: 'Cleared',
       pending: 'Pending',
-      categoryPlaceholder: 'e.g. Server Hosting',
+      categoryPlaceholder: 'e.g. Steel Rebar & Cement or NUCA Permit Fee',
       amountLabel: 'Amount (EGP)',
       cancel: 'Cancel',
       saveChanges: 'Save Changes',
@@ -121,37 +134,49 @@ export const translations = {
       logout: 'تسجيل الخروج',
     },
     projectPlan: {
-      title: 'الخطة الرئيسية للمشروع',
-      subtitle: 'تتبع الجدول الزمني من الاستحواذ إلى أول حجز على Airbnb.',
+      title: 'الخطة الرئيسية للبناء والفندق',
+      subtitle: 'تتبع كل خطوة من شراء الأرض وتراخيص جهاز الشيخ زايد إلى البناء وأول حجز على Airbnb.',
       addNewTask: 'إضافة مهمة جديدة',
       enterNewTask: 'أدخل اسم المهمة الجديدة:',
       editTask: 'تعديل اسم المهمة:',
       confirmDelete: 'هل أنت متأكد أنك تريد حذف هذه المهمة؟',
+      resetPlan: 'إعادة ضبط الخطة الافتراضية',
+      confirmReset: 'هل تريد إعادة ضبط خطة المشروع إلى مراحل البناء المصرية الافتراضية؟',
       phases: [
         {
-          title: "المرحلة 1: الاستحواذ",
+          title: "المرحلة 1: الاستحواذ على الأرض والإجراءات القانونية",
           tasks: [
-            "البحث في الشيخ زايد عن مباني من 2-3 طوابق",
-            "فحص وتقييم العقار المبدئي",
-            "التفاوض على سعر الشراء وإتمام الصفقة"
+            "البحث عن قطعة أرض فضاء في الشيخ زايد / زايد الجديدة (400-600 م²)",
+            "التحقق من محضر الاستلام وخلو الأرض من المخالفات بجهاز مدينة الشيخ زايد",
+            "المراجعة القانونية وضريبة التصرفات العقارية 2.5% والشهر العقاري / صحة ونفاذ",
+            "إتمام شراء الأرض وتوقيع محضر الاستلام"
           ]
         },
         {
-          title: "المرحلة 2: التجديد والفرش",
+          title: "المرحلة 2: التصميمات الهندسية والتراخيص",
           tasks: [
-            "توظيف مقاول لتقسيم الشقق (8-10 وحدات)",
-            "استكمال التمديدات الأساسية للسباكة والكهرباء",
-            "التصميم الداخلي وإعداد المنزل الذكي",
-            "شراء الأثاث والأجهزة المثالية"
+            "عمل جسّات التربة والرفع المساحي للموقع",
+            "اعتماد الرسومات المعمارية والإنشائية والكهروميكانيكية من استشاري نقابي (8-10 أجنحة)",
+            "استخراج تراخيص البناء من جهاز المدينة ووثيقة المجمعة العشرية",
+            "التقديم على عدادات المياه والكهرباء (3 فاز) والغاز الطبيعي"
           ]
         },
         {
-          title: "المرحلة 3: الإطلاق والتسويق",
+          title: "المرحلة 3: البناء والإنشاءات والتشطيبات",
           tasks: [
-            "تصوير العقار الاحترافي",
-            "إنشاء قوائم Airbnb محسنة",
-            "إطلاق إعلانات مستهدفة في الخليج وأوروبا",
-            "تأمين أول 5 حجوزات"
+            "أعمال الحفر والأساسات والهيكل الخرساني (حديد وأسمنت وخرسانة جاهزة)",
+            "أعمال المباني والعزل المائي والحراري وبئر المصعد",
+            "التأسيسات: سباكة وكهرباء وتكييف مركزي وتمديدات الأقفال الذكية",
+            "التشطيبات الفندقية وواجهات الألوميتال واشتراطات الحماية المدنية"
+          ]
+        },
+        {
+          title: "المرحلة 4: الفرش الفندقي والتراخيص والتشغيل",
+          tasks: [
+            "توريد الأثاث الفندقي والأجهزة ومنظومة المنزل الذكي",
+            "استيفاء إجراءات الضيافة وإخطار السياحة والمباحث للنزلاء",
+            "التصوير الاحترافي وإطلاق قوائم Airbnb و Booking.com",
+            "إطلاق حملات تسويقية للخليج وأوروبا وتأمين أول 5 حجوزات"
           ]
         }
       ],
@@ -171,6 +196,7 @@ export const translations = {
       aiInsightsTitle: 'رؤى Gemini المالية',
       expenseBreakdown: 'تفصيل النفقات',
       cashflowTrends: 'اتجاهات التدفق النقدي',
+      categoryBudgets: 'ميزانيات الإنشاء والتشغيل (جنيه مصري)',
       transactionLedger: 'دفتر المعاملات',
       addEntry: 'إضافة معاملة',
       refId: 'رقم المرجع',
@@ -188,7 +214,7 @@ export const translations = {
       paid: 'مدفوع',
       cleared: 'تمت التسوية',
       pending: 'قيد الانتظار',
-      categoryPlaceholder: 'مثل: استضافة الخوادم',
+      categoryPlaceholder: 'مثل: حديد وأسمنت أو رسوم جهاز الشيخ زايد',
       amountLabel: 'المبلغ (جنيه مصري)',
       cancel: 'إلغاء',
       saveChanges: 'حفظ التغييرات',

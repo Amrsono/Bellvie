@@ -79,13 +79,13 @@ export function Hero3D() {
           transition={{ duration: 0.8, delay: 0.2 }}
         >
           <span className="inline-block px-4 py-1 rounded-full glass mb-6 text-sm font-bold text-neon-blue uppercase tracking-wider">
-            Sheikh Zayed Project Hub
+            Sheikh Zayed Ground-Up Hotel Hub
           </span>
           <h1 className="text-5xl md:text-7xl font-extrabold mb-6 drop-shadow-lg text-white">
-            Elevate Your <span className="text-gradient">Real Estate</span>
+            Build Your <span className="text-gradient">Boutique Hotel</span>
           </h1>
           <p className="text-lg md:text-2xl text-foreground/80 max-w-2xl mx-auto mb-10">
-            The ultimate AI-powered toolkit for managing, tracking, and scaling your Airbnb empire.
+            From land acquisition & NUCA permits to ground-up construction and Airbnb hospitality in Egypt.
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6 pointer-events-auto">

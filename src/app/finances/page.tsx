@@ -24,6 +24,8 @@ export default function FinancesPage() {
 
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formData, setFormData] = useState<Partial<Transaction>>({});
+  const [editingBudgetCat, setEditingBudgetCat] = useState<string | null>(null);
+  const [editingBudgetVal, setEditingBudgetVal] = useState<number>(0);
 
   useEffect(() => {
     setMounted(true);
@@ -172,6 +174,15 @@ export default function FinancesPage() {
     }
   };
 
+  const handleSaveBudget = (category: string) => {
+    setBudgets(
+      safeBudgets.map((b) =>
+        b.category === category ? { ...b, planned: Math.max(0, editingBudgetVal || 0) } : b
+      )
+    );
+    setEditingBudgetCat(null);
+  };
+
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EGP', minimumFractionDigits: 0 }).format(amount);
   };
@@ -201,7 +212,7 @@ export default function FinancesPage() {
           </h1>
           <p className="text-foreground/70 text-lg">{t.finances.subtitle}</p>
         </div>
-        <PptExportButton title="Sheikh Zayed Financial Report" />
+        <PptExportButton title="Sheikh Zayed Land & Hotel Financial Report" />
       </div>
 
       {/* KPI Header */}
@@ -322,6 +333,78 @@ export default function FinancesPage() {
           </div>
         </motion.div>
       </div>
+
+      {/* Egyptian Capex & Ops Category Budgets */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.65 }}
+        className="glass rounded-2xl p-6 mb-12 border border-white/5 shadow-xl"
+      >
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-xl font-bold font-mono tracking-tight text-white/90 flex items-center gap-2">
+            <Target className="w-5 h-5 text-quantum-purple" />
+            {t.finances.categoryBudgets || "Capex & Operating Budgets (EGP)"}
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {safeBudgets.map((budget) => {
+            const spent = safeTransactions
+              .filter((trx) => trx.type === "Expense" && trx.category === budget.category)
+              .reduce((sum, trx) => sum + (trx.amount || 0), 0);
+            const pct = budget.planned > 0 ? Math.min(100, Math.round((spent / budget.planned) * 100)) : 0;
+            const isOver = spent > budget.planned;
+            const barColor = isOver ? "bg-plasma-pink" : pct >= 80 ? "bg-solar-yellow" : "bg-cyber-green";
+
+            return (
+              <div key={budget.category} className="bg-black/30 border border-white/5 rounded-xl p-4 flex flex-col justify-between gap-3">
+                <div className="flex items-start justify-between gap-2">
+                  <span className="text-sm font-bold text-white/90 leading-snug">{budget.category}</span>
+                  {editingBudgetCat === budget.category ? (
+                    <div className="flex items-center gap-1 shrink-0">
+                      <input
+                        type="number"
+                        min="0"
+                        value={editingBudgetVal}
+                        onChange={(e) => setEditingBudgetVal(parseFloat(e.target.value) || 0)}
+                        className="w-28 bg-black/60 border border-neon-blue rounded px-2 py-1 text-xs font-mono text-white outline-none"
+                      />
+                      <button
+                        onClick={() => handleSaveBudget(budget.category)}
+                        className="px-2 py-1 bg-neon-blue text-black rounded text-xs font-bold cursor-pointer"
+                      >
+                        OK
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      onClick={() => {
+                        setEditingBudgetCat(budget.category);
+                        setEditingBudgetVal(budget.planned);
+                      }}
+                      className="text-foreground/40 hover:text-neon-blue transition-colors p-1 cursor-pointer shrink-0"
+                      title="Edit planned budget"
+                    >
+                      <Edit2 className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+                <div>
+                  <div className="flex justify-between text-xs font-mono mb-1.5">
+                    <span className={isOver ? "text-plasma-pink font-bold" : "text-foreground/70"}>
+                      {formatCurrency(spent)}
+                    </span>
+                    <span className="text-foreground/50">/ {formatCurrency(budget.planned)}</span>
+                  </div>
+                  <div className="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                    <div className={`h-full ${barColor} transition-all duration-500`} style={{ width: `${pct}%` }} />
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </motion.div>
 
       {/* Interactive Ledger */}
       <motion.div 
@@ -472,12 +555,22 @@ export default function FinancesPage() {
                   <label className="text-xs font-bold text-foreground/50 uppercase tracking-widest">{t.finances.category}</label>
                   <input
                     type="text"
+                    list="egypt-categories"
                     value={formData.category}
                     onChange={(e) => setFormData({...formData, category: e.target.value})}
                     placeholder={t.finances.categoryPlaceholder}
                     className="w-full bg-black/50 border border-white/10 rounded-lg p-3 outline-none focus:border-neon-blue transition-colors placeholder:text-foreground/20 text-sm font-bold"
                     required
                   />
+                  <datalist id="egypt-categories">
+                    {safeBudgets.map((b) => (
+                      <option key={b.category} value={b.category} />
+                    ))}
+                    <option value="2.5% Real Estate Tax (ضريبة التصرفات العقارية)" />
+                    <option value="Steel Rebar & Cement (حديد وأسمنت)" />
+                    <option value="Contractor Milestone (مستخلص مقاول)" />
+                    <option value="Airbnb Suite Revenue (إيراد حجز)" />
+                  </datalist>
                 </div>
 
                 <div className="grid grid-cols-2 gap-5">

@@ -19,12 +19,13 @@ export async function POST(req: NextRequest) {
 
     const ai = new GoogleGenAI({ apiKey });
 
-    const systemInstruction = `You are an expert real estate AI assistant. 
-The user is looking for properties to buy in Sheikh Zayed, Egypt.
-You have the Google Search tool enabled. You MUST search the live internet to find REAL, ACTIVE property listings on sites like Property Finder or Dubizzle.
-You MUST format your response EXACTLY as a JSON array of objects representing the properties.
+    const systemInstruction = `You are an expert Egyptian real estate AI assistant specializing in land acquisition in Sheikh Zayed and New Zayed, Egypt.
+The user is looking for an EMPTY PIECE OF LAND (أرض للبيع / قطعة أرض) to buy in Sheikh Zayed or New Zayed, Egypt, to build an Airbnb-styled boutique hotel / serviced apartments building from the ground up.
+You have the Google Search tool enabled. You MUST search the live internet to find REAL, ACTIVE land-for-sale listings on Egyptian real estate sites like Property Finder Egypt, Dubizzle (OLX) Egypt, Aqarmap, or Nawy.
+You MUST format your response EXACTLY as a JSON array of objects representing the land plots.
 Do NOT include markdown formatting (like \`\`\`json) or any conversational text. JUST the JSON array.
-Format the output EXACTLY as a JSON array of objects with keys: "title", "price", "description", "source", "url". 
+Format the output EXACTLY as a JSON array of objects with keys: "title", "price", "description", "source", "url".
+In "description", include plot area (m²), location/district, and any licensing/building ratio details if available.
 IMPORTANT: Because you are searching the live internet, you MUST provide the EXACT, real URL of the listing you found in the 'url' field so the user can click it and view the actual property.`;
 
     const response = await ai.models.generateContent({

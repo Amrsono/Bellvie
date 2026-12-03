@@ -7,45 +7,45 @@ import { useRouter } from "next/navigation";
 const features = [
   {
     icon: Search,
-    title: "Gemini Property Search",
-    description: "Scan Google, property finder, and Dubizzle using AI to find the best potential deals matching your criteria.",
+    title: "Gemini Land Radar",
+    description: "Scan Property Finder, Dubizzle, and Aqarmap using AI to find prime empty land plots in Sheikh Zayed & New Zayed.",
     gradient: "from-[#00d4ff] to-[#00fff5]",
     href: "/ai-search"
   },
   {
     icon: ListChecks,
-    title: "Project Management",
-    description: "Organize next steps from closing the deal, finishing apartments, to launching ads and securing rentals.",
+    title: "Construction & Permits",
+    description: "Organize every step from Shahr El-Aqary land closing and NUCA building permits to concrete, finishing, and launch.",
     gradient: "from-[#b300ff] to-[#ff00ff]",
     href: "/project-plan"
   },
   {
     icon: Calculator,
-    title: "Finances & Budget",
-    description: "Keep track of expenses, bills, labor costs, and your overall rent revenue to ensure a positive ROI.",
+    title: "Egyptian Capex & Budgets",
+    description: "Track land costs, steel & cement, contractor milestones, finishing, and Airbnb suite revenue in EGP.",
     gradient: "from-[#00ff88] to-[#00d4ff]",
     href: "/finances"
   },
   {
     icon: Lightbulb,
     title: "AI Super Adviser",
-    description: "Get smart tips on improving your hospitality, optimizing pricing, and outshining competitors in Sheikh Zayed.",
+    description: "Get smart guidance on Egyptian construction sequencing, Civil Defense compliance, and Sheikh Zayed hospitality.",
     gradient: "from-[#ffeb3b] to-[#ff9800]",
-    href: "/ai-search"
+    href: "/project-plan"
   },
   {
     icon: TrendingUp,
-    title: "Revenue Tracking",
-    description: "Real-time insights into your Airbnb cash flow, occupancy rates, and future projections.",
+    title: "Occupancy & Revenue",
+    description: "Real-time insights into your boutique hotel bookings, nightly EGP rates, and monthly cashflow projections.",
     gradient: "from-[#00d4ff] to-[#b300ff]",
-    href: "/finances"
+    href: "/bookings"
   },
   {
     icon: FileText,
     title: "PPT Reports",
-    description: "Instantly grab stunning PowerPoint reports to share progress with investors and stakeholders.",
+    description: "Instantly export live PowerPoint executive summaries with real EGP budgets and construction progress.",
     gradient: "from-[#ff00ff] to-[#ff4081]",
-    href: "/project-plan"
+    href: "/finances"
   },
 ];
 

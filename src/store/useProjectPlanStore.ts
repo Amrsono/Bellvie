@@ -25,6 +25,13 @@ export const useProjectPlanStore = create<ProjectPlanState>()(
     }),
     {
       name: "bellvie-project-plan-storage",
+      version: 2,
+      migrate: (persistedState: any, version: number) => {
+        if (version < 2) {
+          return { phasesData: null };
+        }
+        return persistedState as ProjectPlanState;
+      },
     }
   )
 );
